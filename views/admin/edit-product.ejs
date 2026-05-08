@@ -1,0 +1,76 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/sidebar') %>
+
+<div class="main-content">
+    <div class="mb-4">
+        <a href="/products" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-2"></i>Back to Products
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card dashboard-card">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0"><i class="bi bi-pencil me-2"></i>Edit Product</h4>
+                </div>
+                <div class="card-body p-4">
+                    <% if (error && error.length > 0) { %>
+                        <div class="alert alert-danger"><%= error %></div>
+                    <% } %>
+
+                    <form action="/products/edit/<%= product.id %>" method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Product Name *</label>
+                                <input type="text" name="name" class="form-control" required value="<%= product.name %>">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Category *</label>
+                                <input type="text" name="category" class="form-control" required value="<%= product.category %>">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Price (RWF) *</label>
+                                <input type="number" name="price" class="form-control" required min="0" value="<%= product.price %>">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Quantity *</label>
+                                <input type="number" name="quantity" class="form-control" required min="0" value="<%= product.quantity %>">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Barcode</label>
+                                <input type="text" name="barcode" class="form-control" value="<%= product.barcode || '' %>">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Min Stock Level *</label>
+                                <input type="number" name="min_stock_level" class="form-control" required min="1" value="<%= product.min_stock_level %>">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Supplier</label>
+                            <select name="supplier_id" class="form-select">
+                                <option value="">Select Supplier</option>
+                                <% suppliers.forEach(supplier => { %>
+                                    <option value="<%= supplier.id %>" <%= product.supplier_id == supplier.id ? 'selected' : '' %>><%= supplier.name %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg me-2"></i>Update Product
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+

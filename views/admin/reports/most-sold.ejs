@@ -1,0 +1,44 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/navbar') %>
+<%- include('../../partials/sidebar') %>
+
+<div class="main-content">
+    <div class="mb-4">
+        <h2 class="fw-bold"><i class="bi bi-trophy me-2"></i>Most Sold Products</h2>
+    </div>
+
+    <div class="card table-card">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Top Performing Products</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Total Sold</th>
+                            <th>Total Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% products.forEach((product, index) => { %>
+                            <tr>
+                                <td><span class="badge bg-primary"><%= index + 1 %></span></td>
+                                <td class="fw-bold"><%= product.name %></td>
+                                <td><%= product.category %></td>
+                                <td><%= product.total_sold %></td>
+                                <td><%= product.revenue.toLocaleString() %> RWF</td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../../partials/footer') %>
+

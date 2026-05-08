@@ -1,0 +1,71 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/navbar') %>
+<%- include('../../partials/sidebar') %>
+
+<div class="main-content">
+    <div class="mb-4">
+        <h2 class="fw-bold"><i class="bi bi-currency-dollar me-2"></i>Profit / Loss Report</h2>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Total Revenue</h5>
+                    <h3 class="fw-bold text-success"><%= totalRevenue.toLocaleString() %> RWF</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Stock Value (Cost)</h5>
+                    <h3 class="fw-bold text-info"><%= stockValue.toLocaleString() %> RWF</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Net Position</h5>
+                    <h3 class="fw-bold <%= netPosition >= 0 ? 'text-success' : 'text-danger' %>">
+                        <%= netPosition.toLocaleString() %> RWF
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card dashboard-card">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Category Breakdown</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Products</th>
+                            <th>Stock Value</th>
+                            <th>Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% categoryBreakdown.forEach(cat => { %>
+                            <tr>
+                                <td><%= cat.category %></td>
+                                <td><%= cat.product_count %></td>
+                                <td><%= cat.stock_value.toLocaleString() %> RWF</td>
+                                <td><%= cat.revenue.toLocaleString() %> RWF</td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../../partials/footer') %>
+

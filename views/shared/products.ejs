@@ -1,0 +1,78 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/sidebar') %>
+
+<div class="main-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-box-seam me-2"></i>Products</h2>
+        <% if (isAdmin) { %>
+            <a href="/products/add" class="btn btn-primary">
+                <i class="bi bi-plus-lg me-2"></i>Add Product
+            </a>
+        <% } %>
+    </div>
+
+    <% if (success && success.length > 0) { %>
+        <div class="alert alert-success"><%= success %></div>
+    <% } %>
+    <% if (error && error.length > 0) { %>
+        <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <div class="card table-card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                            <% if (isAdmin) { %>
+                                <th>Actions</th>
+                            <% } %>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% products.forEach(product => { %>
+                            <tr>
+                                <td>
+                                    <a href="/products/details/<%= product.id %>" class="fw-bold text-decoration-none">
+                                        <%= product.name %>
+                                    </a>
+                                </td>
+                                <td><span class="badge bg-secondary"><%= product.category %></span></td>
+                                <td><%= product.price.toLocaleString() %> RWF</td>
+                                <td><%= product.quantity %></td>
+                                <td>
+                                    <% if (product.quantity >= 100) { %>
+                                        <span class="stock-good">🟢 Good</span>
+                                    <% } else if (product.quantity >= product.min_stock_level) { %>
+                                        <span class="stock-medium">🟡 Medium</span>
+                                    <% } else { %>
+                                        <span class="stock-low">🔴 Low</span>
+                                    <% } %>
+                                </td>
+                                <% if (isAdmin) { %>
+                                    <td>
+                                        <a href="/products/edit/<%= product.id %>" class="btn btn-sm btn-warning">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="/products/delete/<%= product.id %>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </td>
+                                <% } %>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+

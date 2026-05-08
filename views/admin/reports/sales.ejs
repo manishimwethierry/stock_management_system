@@ -1,0 +1,91 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/navbar') %>
+<%- include('../../partials/sidebar') %>
+
+<div class="main-content">
+    <div class="mb-4">
+        <h2 class="fw-bold"><i class="bi bi-graph-up me-2"></i>Sales Report</h2>
+    </div>
+
+    <div class="card dashboard-card mb-4">
+        <div class="card-body">
+            <form method="GET" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Start Date</label>
+                    <input type="date" name="startDate" class="form-control" value="<%= startDate %>">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">End Date</label>
+                    <input type="date" name="endDate" class="form-control" value="<%= endDate %>">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search me-2"></i>Filter
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Total Sales</h5>
+                    <h3 class="fw-bold"><%= totalSales %></h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Total Revenue</h5>
+                    <h3 class="fw-bold"><%= totalRevenue.toLocaleString() %> RWF</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Total Items Sold</h5>
+                    <h3 class="fw-bold"><%= totalItems %></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card table-card">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Sales Details</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                            <th>Sold By</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% sales.forEach(sale => { %>
+                            <tr>
+                                <td><%= sale.product_name %></td>
+                                <td><%= sale.quantity_sold %></td>
+                                <td><%= sale.total_price.toLocaleString() %> RWF</td>
+                                <td><%= sale.sold_by_name %></td>
+                                <td><%= new Date(sale.sale_date).toLocaleString() %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../../partials/footer') %>
+

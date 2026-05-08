@@ -1,0 +1,89 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/navbar') %>
+<%- include('../../partials/sidebar') %>
+
+<div class="main-content">
+    <div class="mb-4">
+        <h2 class="fw-bold"><i class="bi bi-box-seam me-2"></i>Inventory Report</h2>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Total Products</h5>
+                    <h3 class="fw-bold"><%= stats.totalProducts %></h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Total Items</h5>
+                    <h3 class="fw-bold"><%= stats.totalItems %></h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Stock Value</h5>
+                    <h3 class="fw-bold"><%= stats.stockValue.toLocaleString() %> RWF</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Low Stock</h5>
+                    <h3 class="fw-bold text-danger"><%= stats.lowStockCount %></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card table-card">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Current Inventory</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Value</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% products.forEach(product => { %>
+                            <tr>
+                                <td><%= product.name %></td>
+                                <td><%= product.category %></td>
+                                <td><%= product.price.toLocaleString() %> RWF</td>
+                                <td><%= product.quantity %></td>
+                                <td><%= (product.price * product.quantity).toLocaleString() %> RWF</td>
+                                <td>
+                                    <% if (product.quantity >= 100) { %>
+                                        <span class="stock-good">🟢 Good</span>
+                                    <% } else if (product.quantity >= product.min_stock_level) { %>
+                                        <span class="stock-medium">🟡 Medium</span>
+                                    <% } else { %>
+                                        <span class="stock-low">🔴 Low</span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../../partials/footer') %>
+

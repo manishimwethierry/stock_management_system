@@ -1,0 +1,76 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/sidebar') %>
+
+<div class="main-content">
+    <div class="mb-4">
+        <a href="/staff/dashboard" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card dashboard-card">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0"><i class="bi bi-cart-plus me-2"></i>Record Sale</h4>
+                </div>
+                <div class="card-body p-4">
+                    <% if (success && success.length > 0) { %>
+                        <div class="alert alert-success"><%= success %></div>
+                    <% } %>
+                    <% if (error && error.length > 0) { %>
+                        <div class="alert alert-danger"><%= error %></div>
+                    <% } %>
+
+                    <form action="/sales/record" method="POST" id="saleForm">
+                        <div class="mb-3">
+                            <label class="form-label">Select Product *</label>
+                            <select name="product_id" class="form-select" required id="productSelect">
+                                <option value="">Choose a product</option>
+                                <% products.forEach(product => { %>
+                                    <option value="<%= product.id %>" data-price="<%= product.price %>" data-qty="<%= product.quantity %>">
+                                        <%= product.name %> (Available: <%= product.quantity %> - <%= product.price.toLocaleString() %> RWF each)
+                                    </option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Quantity to Sell *</label>
+                            <input type="number" name="quantity" class="form-control" required min="1" id="quantityInput" placeholder="Enter quantity">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Total Price</label>
+                            <input type="text" class="form-control fw-bold" id="totalPrice" readonly value="0 RWF">
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg me-2"></i>Record Sale
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const productSelect = document.getElementById('productSelect');
+    const quantityInput = document.getElementById('quantityInput');
+    const totalPrice = document.getElementById('totalPrice');
+
+    function calculateTotal() {
+        const selectedOption = productSelect.options[productSelect.selectedIndex];
+        const price = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+        const qty = parseInt(quantityInput.value) || 0;
+        const total = price * qty;
+        totalPrice.value = total.toLocaleString() + ' RWF';
+    }
+
+    productSelect.addEventListener('change', calculateTotal);
+    quantityInput.addEventListener('input', calculateTotal);
+</script>
+
+<%- include('../partials/footer') %>
+

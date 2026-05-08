@@ -1,0 +1,113 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/sidebar') %>
+
+<div class="main-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-speedometer2 me-2"></i>Staff Dashboard</h2>
+        <span class="text-muted"><%= new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <a href="/stock/add" class="text-decoration-none">
+                <div class="card dashboard-card h-100">
+                    <div class="card-body text-center">
+                        <div class="card-icon bg-soft-success mx-auto">
+                            <i class="bi bi-plus-circle"></i>
+                        </div>
+                        <h5 class="card-title">Add Stock</h5>
+                        <p class="text-muted mb-0">Record incoming inventory</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/sales/record" class="text-decoration-none">
+                <div class="card dashboard-card h-100">
+                    <div class="card-body text-center">
+                        <div class="card-icon bg-soft-primary mx-auto">
+                            <i class="bi bi-cart-plus"></i>
+                        </div>
+                        <h5 class="card-title">Record Sale</h5>
+                        <p class="text-muted mb-0">Sell products to customers</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/products" class="text-decoration-none">
+                <div class="card dashboard-card h-100">
+                    <div class="card-body text-center">
+                        <div class="card-icon bg-soft-info mx-auto">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <h5 class="card-title">View Products</h5>
+                        <p class="text-muted mb-0">Check stock levels</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- My Recent Activity -->
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card dashboard-card">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>My Recent Sales</h5>
+                    <a href="/sales/history" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Qty</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% recentSales.forEach(sale => { %>
+                                    <tr>
+                                        <td><%= sale.product_name %></td>
+                                        <td><%= sale.quantity_sold %></td>
+                                        <td><%= sale.total_price.toLocaleString() %> RWF</td>
+                                        <td><%= new Date(sale.sale_date).toLocaleDateString() %></td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card dashboard-card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="bi bi-bar-chart me-2"></i>My Stats</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <small class="text-muted">Sales Today</small>
+                        <h4 class="fw-bold"><%= stats.salesToday %></h4>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted">Revenue Today</small>
+                        <h4 class="fw-bold"><%= stats.revenueToday.toLocaleString() %> RWF</h4>
+                    </div>
+                    <div>
+                        <small class="text-muted">Total Sales</small>
+                        <h4 class="fw-bold"><%= stats.totalSales %></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+

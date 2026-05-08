@@ -1,0 +1,103 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<%- include('../partials/sidebar') %>
+
+<div class="main-content">
+    <div class="mb-4">
+        <a href="/products" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-2"></i>Back to Products
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0"><%= product.name %></h4>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <td class="text-muted">Category</td>
+                            <td class="fw-bold"><%= product.category %></td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Price</td>
+                            <td class="fw-bold"><%= product.price.toLocaleString() %> RWF</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Quantity</td>
+                            <td class="fw-bold"><%= product.quantity %></td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Barcode</td>
+                            <td class="fw-bold"><%= product.barcode || 'N/A' %></td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Min Stock Level</td>
+                            <td class="fw-bold"><%= product.min_stock_level %></td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Status</td>
+                            <td>
+                                <% if (product.quantity >= 100) { %>
+                                    <span class="stock-good">🟢 Good Stock</span>
+                                <% } else if (product.quantity >= product.min_stock_level) { %>
+                                    <span class="stock-medium">🟡 Medium Stock</span>
+                                <% } else { %>
+                                    <span class="stock-low">🔴 Low Stock</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Created</td>
+                            <td><%= new Date(product.created_at).toLocaleDateString() %></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Stock History</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Qty</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stockHistory.forEach(history => { %>
+                                    <tr>
+                                        <td>
+                                            <% if (history.type === 'in') { %>
+                                                <span class="badge bg-success">IN</span>
+                                            <% } else { %>
+                                                <span class="badge bg-danger">OUT</span>
+                                            <% } %>
+                                        </td>
+                                        <td><%= history.quantity %></td>
+                                        <td><%= history.previous_qty %></td>
+                                        <td><%= history.new_qty %></td>
+                                        <td><%= new Date(history.date).toLocaleDateString() %></td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+

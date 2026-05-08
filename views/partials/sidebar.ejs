@@ -1,0 +1,63 @@
+<div class="sidebar">
+    <ul class="nav flex-column">
+        <% if (isAdmin) { %>
+            <li class="nav-item">
+                <a class="nav-link <%= title.includes('Dashboard') ? 'active' : '' %>" href="/admin/dashboard">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= title.includes('Product') ? 'active' : '' %>" href="/products">
+                    <i class="bi bi-box-seam"></i> Products
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= title.includes('Sale') ? 'active' : '' %>" href="/sales/history">
+                    <i class="bi bi-cart3"></i> Sales
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= title.includes('User') ? 'active' : '' %>" href="/admin/users">
+                    <i class="bi bi-people"></i> Staff
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= title.includes('Supplier') ? 'active' : '' %>" href="/admin/suppliers">
+                    <i class="bi bi-truck"></i> Suppliers
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= title.includes('Report') ? 'active' : '' %>" href="/reports/sales">
+                    <i class="bi bi-graph-up"></i> Reports
+                </a>
+            </li>
+        <% } else { %>
+            <li class="nav-item">
+                <a class="nav-link <%= title.includes('Dashboard') ? 'active' : '' %>" href="/staff/dashboard">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= title.includes('Product') ? 'active' : '' %>" href="/products">
+                    <i class="bi bi-box-seam"></i> Products
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= title.includes('Add Stock') ? 'active' : '' %>" href="/stock/add">
+                    <i class="bi bi-plus-circle"></i> Add Stock
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= title.includes('Record Sale') ? 'active' : '' %>" href="/sales/record">
+                    <i class="bi bi-cart-plus"></i> Record Sale
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <%= title.includes('Sale History') ? 'active' : '' %>" href="/sales/history">
+                    <i class="bi bi-clock-history"></i> Sales History
+                </a>
+            </li>
+        <% } %>
+    </ul>
+</div>
+
